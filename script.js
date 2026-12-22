@@ -328,9 +328,8 @@
     }
 
     /** Обновляет координаты, масштаб, z-index и точки для всех 5 карт кольца */
-    function updateRing(extraDrag) {
+    function updateRing() {
       const params = getSlotParams();
-      const dragShift = (extraDrag || 0) * 0.45;
 
       nomCards.forEach((card, i) => {
         const slot = getRingSlot(i, activeIndex);
@@ -353,7 +352,7 @@
 
         card.dataset.slot = String(slot);
         card.classList.toggle('is-active', slot === 0);
-        card.style.transform = `translate3d(${(x + dragShift).toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+        card.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
       });
 
       nomDots.forEach((dot, i) => {
@@ -399,10 +398,13 @@
         if (dragged) {
           return;
         }
-        if (index === activeIndex) {
+        const slot = getRingSlot(index, activeIndex);
+        if (slot === 0) {
           celebrateCard(card, index);
+        } else if (slot > 0) {
+          goToIndex(activeIndex + 1);
         } else {
-          goToIndex(index);
+          goToIndex(activeIndex - 1);
         }
       });
 
@@ -411,13 +413,12 @@
       });
     });
 
-    // Свайп / перетаскивание кольца мышью и пальцем
+    // Свайп без смещения всей карусели: просто переключает на следующую/предыдущую карточку
     nomViewport.addEventListener('pointerdown', (e) => {
       pointerDown = true;
       dragged = false;
       startX = e.clientX;
       deltaX = 0;
-      nomViewport.classList.add('is-dragging');
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -425,10 +426,9 @@
         return;
       }
       deltaX = e.clientX - startX;
-      if (Math.abs(deltaX) > 6) {
+      if (Math.abs(deltaX) > 10) {
         dragged = true;
       }
-      updateRing(deltaX);
     });
 
     function finishDrag() {
@@ -436,15 +436,12 @@
         return;
       }
       pointerDown = false;
-      nomViewport.classList.remove('is-dragging');
 
-      const threshold = 38;
+      const threshold = 32;
       if (deltaX < -threshold) {
         goToIndex(activeIndex + 1);
       } else if (deltaX > threshold) {
         goToIndex(activeIndex - 1);
-      } else {
-        updateRing(0);
       }
 
       window.setTimeout(() => {

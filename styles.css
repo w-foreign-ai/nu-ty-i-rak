@@ -600,16 +600,8 @@ body {
   will-change: transform;
 }
 
-.sign-card:hover .sign-card__inner {
-  transform: translateY(-3px);
-}
-
 .sign-card.is-flipped .sign-card__inner {
   transform: rotateY(180deg);
-}
-
-.sign-card.is-flipped:hover .sign-card__inner {
-  transform: rotateY(180deg) translateY(-3px);
 }
 
 .sign-card__face {

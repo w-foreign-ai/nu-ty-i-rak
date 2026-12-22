@@ -170,7 +170,8 @@
     });
   }
 
-  // ===== 3. ПЕРЕВОРОТ КАРТОЧЕК (КЛИК + ПРОТЯЖКА С ЗАЖАТОЙ КНОПКОЙ МЫШИ) =====
+  // ===== 3. ПЕРЕВОРОТ КАРТОЧЕК (КЛИК + МЫШЬ С ЗАЖАТОЙ ЛКМ + ГОРИЗОНТАЛЬНЫЙ ТАЧ-СВАЙП) =====
+  const signsGrid = document.getElementById('signsGrid');
   const cards = Array.from(document.querySelectorAll('.sign-card'));
   const toggleAllBtn = document.getElementById('toggleAllBtn');
 
@@ -259,6 +260,105 @@
   window.addEventListener('pointerup', stopPainting);
   window.addEventListener('pointercancel', stopPainting);
   window.addEventListener('blur', stopPainting);
+
+  // Горизонтальная протяжка пальцем по карточкам (вертикальный свайп остаётся для скролла страницы)
+  if (signsGrid) {
+    let touchId = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchAxis = null; // null | 'horizontal' | 'vertical'
+    let touchStartCard = null;
+    const LOCK_THRESHOLD = 8;
+
+    function findTouchById(touchList, id) {
+      for (let i = 0; i < touchList.length; i += 1) {
+        if (touchList[i].identifier === id) {
+          return touchList[i];
+        }
+      }
+      return null;
+    }
+
+    signsGrid.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) {
+        touchId = null;
+        touchAxis = null;
+        return;
+      }
+      const touch = e.touches[0];
+      touchId = touch.identifier;
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchAxis = null;
+      touchStartCard = e.target.closest('.sign-card');
+    }, { passive: true });
+
+    signsGrid.addEventListener('touchmove', (e) => {
+      if (touchId === null) {
+        return;
+      }
+      const touch = findTouchById(e.touches, touchId);
+      if (!touch) {
+        return;
+      }
+
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+
+      if (touchAxis === null) {
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        if (absX < LOCK_THRESHOLD && absY < LOCK_THRESHOLD) {
+          return;
+        }
+        // Переворачиваем только если движение началось строго горизонтально
+        if (absX > absY * 1.15) {
+          touchAxis = 'horizontal';
+          lastHoveredCard = null;
+          suppressClickOnce = true;
+          if (touchStartCard) {
+            toggleCardOnEnter(touchStartCard);
+          }
+        } else {
+          // Вертикальный жест — не мешаем пользователю листать страницу
+          touchAxis = 'vertical';
+          return;
+        }
+      }
+
+      if (touchAxis !== 'horizontal') {
+        return;
+      }
+
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const card = el ? el.closest('.sign-card') : null;
+      if (card) {
+        toggleCardOnEnter(card);
+      } else {
+        lastHoveredCard = null;
+      }
+    }, { passive: false });
+
+    function finishTouchSwipe() {
+      const wasHorizontal = touchAxis === 'horizontal';
+      touchId = null;
+      touchAxis = null;
+      touchStartCard = null;
+      lastHoveredCard = null;
+      if (wasHorizontal) {
+        window.setTimeout(() => {
+          suppressClickOnce = false;
+        }, 50);
+      }
+    }
+
+    signsGrid.addEventListener('touchend', finishTouchSwipe, { passive: true });
+    signsGrid.addEventListener('touchcancel', finishTouchSwipe, { passive: true });
+  }
 
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener('click', () => {

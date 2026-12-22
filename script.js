@@ -458,6 +458,7 @@
 
   // ===== 4. ПЛОТНЫЙ СТАТИЧНЫЙ ФОН-«СКАТЕРТЬ» (ДЕТЕРМИНИРОВАННЫЙ SEED, БЕЗ КАСАНИЙ) =====
   const bgSvg = document.getElementById('bgPattern');
+  const bgClip = document.getElementById('bgPatternClip');
 
   /** Детерминированный ГСЧ (Mulberry32) — каждый значок всегда на одном и том же месте */
   function createSeededRandom(seed) {
@@ -623,6 +624,9 @@
     bgSvg.setAttribute('viewBox', `0 0 ${sheetWidth} ${height}`);
     bgSvg.style.width = `${sheetWidth}px`;
     bgSvg.style.height = `${height}px`;
+    if (bgClip) {
+      bgClip.style.height = `${height}px`;
+    }
     bgSvg.textContent = '';
 
     const fragment = document.createDocumentFragment();

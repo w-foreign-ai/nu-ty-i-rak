@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <!-- Общий SVG-спрайт: 12 остроконечных символов-пентаграмм из колоды и иконки -->
@@ -108,8 +108,10 @@
     </defs>
   </svg>
 
-  <!-- Динамический фон: органичное распределение Пуассона без видимых линий и без пересечений -->
-  <svg class="bg-pattern" id="bgPattern" aria-hidden="true"></svg>
+  <!-- Обёртка жестко обрезает широкий печатный лист фона, чтобы мобильный браузер не расширял страницу -->
+  <div class="bg-pattern-clip" id="bgPatternClip" aria-hidden="true">
+    <svg class="bg-pattern" id="bgPattern" aria-hidden="true"></svg>
+  </div>
 
   <div class="page">
     <!-- Верхняя шапка: логотип + заголовок + кнопки (звук / 18+) в столбец, всё по центру -->
@@ -572,6 +574,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

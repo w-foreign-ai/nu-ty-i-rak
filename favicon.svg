@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="rakGrad" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE824"/>
+      <stop offset="52%" stop-color="#FF7A2F"/>
+      <stop offset="100%" stop-color="#E5007E"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="#2D0132"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#B078FB" stroke-opacity="0.38" stroke-width="2"/>
+  <polygon
+    points="32,9.5 37.9,24.8 54.3,25.4 41.3,35.4 45.9,51.2 32,41.9 18.1,51.2 22.7,35.4 9.7,25.4 26.1,24.8"
+    fill="url(#rakGrad)"
+    stroke="#F9F3DB"
+    stroke-width="2.4"
+    stroke-linejoin="miter"
+    stroke-miterlimit="20"
+  />
+</svg>

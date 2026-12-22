@@ -1,0 +1,577 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2D0132">
+  <title>Ну ты и РАК! — Расшифровка символов и номинации</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <!-- Общий SVG-спрайт: 12 остроконечных символов-пентаграмм из колоды и иконки -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <!-- 12 пентаграмм из cards_balanced.html (все с острыми углами stroke-linejoin="miter") -->
+      <g id="sym-stairs">
+        <path d="M11 86 V62 H37 V38 H63 V14 H89 V86 Z" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-sparkle">
+        <path d="M50 8 Q50 50 92 50 Q50 50 50 92 Q50 50 8 50 Q50 50 50 8 Z" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-circle">
+        <circle cx="50" cy="50" r="40"/>
+      </g>
+      <g id="sym-star5">
+        <polygon points="50.00,10.00 59.70,38.65 89.94,39.02 65.69,57.10 74.69,85.98 50.00,68.50 25.31,85.98 34.31,57.10 10.06,39.02 40.30,38.65" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-semicircle">
+        <path d="M10 30 H90 A40 40 0 0 1 10 30 Z" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-diamond">
+        <polygon points="50,8 90,50 50,92 10,50" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-hexagon">
+        <polygon points="50.00,8.00 86.37,29.00 86.37,71.00 50.00,92.00 13.63,71.00 13.63,29.00" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-quatrefoil">
+        <path d="M29.51 29.51 A20.5 20.5 0 1 1 70.49 29.51 A20.5 20.5 0 1 1 70.49 70.49 A20.5 20.5 0 1 1 29.51 70.49 A20.5 20.5 0 1 1 29.51 29.51 Z" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-arch">
+        <path d="M20 91 V39 A30 30 0 0 1 80 39 V91 Z" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-star12">
+        <polygon points="50.00,8.00 56.34,26.33 71.00,13.63 67.32,32.68 86.37,29.00 73.67,43.66 92.00,50.00 73.67,56.34 86.37,71.00 67.32,67.32 71.00,86.37 56.34,73.67 50.00,92.00 43.66,73.67 29.00,86.37 32.68,67.32 13.63,71.00 26.33,56.34 8.00,50.00 26.33,43.66 13.63,29.00 32.68,32.68 29.00,13.63 43.66,26.33" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-triangle">
+        <polygon points="50,12 91,85 9,85" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+      <g id="sym-crescent">
+        <path d="M71.93 14.24 A40.0 40.0 0 1 0 78.09 81.94 A34.0 34.0 0 0 1 71.93 14.24 Z" stroke-linejoin="miter" stroke-miterlimit="50"/>
+      </g>
+
+      <!-- Оригинальные иконки 5 номинаций 1 в 1 из папки «Иконки» / инструкции (оптически выровнены по вертикали) -->
+      <!-- 01: Звёздный самозванец (маска) -->
+      <g id="nom-mask" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 38 C22 24, 42 28, 50 37 C58 28, 78 24, 90 38 C90 60, 74 72, 58 66 L50 57 L42 66 C26 72, 10 60, 10 38 Z"/>
+        <ellipse cx="32" cy="48" rx="9" ry="6"/>
+        <ellipse cx="68" cy="48" rx="9" ry="6"/>
+      </g>
+      <!-- 02: Любимчик Вселенной (подарок) -->
+      <g id="nom-gift" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="20" stroke-linecap="butt" transform="translate(50 50) scale(0.86) translate(-50 -50)">
+        <rect x="16" y="54" width="68" height="38"/>
+        <rect x="10" y="34" width="80" height="20"/>
+        <line x1="50" y1="34" x2="50" y2="92"/>
+        <path d="M50 34 C50 10 19 4 19 20 C19 29 33 34 50 34 Z"/>
+        <path d="M50 34 C50 10 81 4 81 20 C81 29 67 34 50 34 Z"/>
+      </g>
+      <!-- 03: Астрологический коллекционер (веер из 3 карт) -->
+      <g id="nom-cards" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="31" y="16" width="38" height="54" rx="5"/>
+        <path d="M31 28 L15 33 C12 34, 11 37, 12 40 L25 80 C26 83, 29 84, 32 83 L42 80"/>
+        <path d="M69 28 L85 33 C88 34, 89 37, 88 40 L75 80 C74 83, 71 84, 68 83 L58 80"/>
+      </g>
+      <!-- 04: Космический минималист (планета Сатурн) -->
+      <g id="nom-planet" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="50" cy="50" r="25"/>
+        <path d="M12 64 C6 58, 18 46, 46 37 C74 28, 92 30, 88 38 C85 45, 72 54, 54 61 C32 69, 17 69, 12 64 Z"/>
+      </g>
+      <!-- 05: Чистокровный зодиак (корона) -->
+      <g id="nom-crown" stroke-width="6" stroke-linejoin="miter" stroke-linecap="round">
+        <path d="M12 76 L18 32 L38 52 L50 22 L62 52 L82 32 L88 76 Z"/>
+        <line x1="14" y1="86" x2="86" y2="86"/>
+      </g>
+
+      <!-- Иконки включения / выключения звука -->
+      <g id="icon-sound-on">
+        <polygon points="16,38 36,38 56,20 56,80 36,62 16,62" stroke-linejoin="miter" stroke-miterlimit="20"/>
+        <path d="M68 35 A22 22 0 0 1 68 65"/>
+        <path d="M79 23 A38 38 0 0 1 79 77"/>
+      </g>
+      <g id="icon-sound-off">
+        <polygon points="16,38 36,38 56,20 56,80 36,62 16,62" stroke-linejoin="miter" stroke-miterlimit="20"/>
+        <line x1="68" y1="36" x2="90" y2="64"/>
+        <line x1="90" y1="36" x2="68" y2="64"/>
+      </g>
+
+      <!-- Стрелка вниз для навигационных кнопок -->
+      <g id="icon-arrow-down">
+        <line x1="50" y1="16" x2="50" y2="78"/>
+        <polyline points="24,54 50,80 76,54" stroke-linejoin="miter" stroke-miterlimit="20"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Динамический фон: органичное распределение Пуассона без видимых линий и без пересечений -->
+  <svg class="bg-pattern" id="bgPattern" aria-hidden="true"></svg>
+
+  <div class="page">
+    <!-- Верхняя шапка: логотип + заголовок + кнопки (звук / 18+) в столбец, всё по центру -->
+    <header class="hero">
+      <div class="hero__main">
+        <img
+          class="hero__logo"
+          src="assets/logo.png"
+          alt="Ну ты и РАК!"
+          width="520"
+          height="340"
+        >
+        <h1 class="hero__tagline">
+          <span class="hero__tagline-top">ФИНАЛ ИГРЫ!</span>
+          <span class="hero__tagline-sub">узнайте знаки и&nbsp;победителей</span>
+        </h1>
+        <div class="hero__controls">
+          <button
+            type="button"
+            class="sound-btn"
+            id="soundToggleBtn"
+            aria-pressed="false"
+            aria-label="Отключить звук"
+            title="Отключить звук"
+          >
+            <svg class="sound-btn__icon sound-btn__icon--on" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#icon-sound-on"/>
+            </svg>
+            <svg class="sound-btn__icon sound-btn__icon--off" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#icon-sound-off"/>
+            </svg>
+          </button>
+          <span class="badge-age" aria-label="Возрастное ограничение 18 плюс">18+</span>
+        </div>
+      </div>
+
+      <nav class="hero__nav" aria-label="Разделы страницы">
+        <a class="nav-pill nav-pill--gold" href="#nominations">
+          <span>5 номинаций</span>
+          <svg class="nav-pill__arrow" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#icon-arrow-down"/>
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Секция 1: Расшифровка пентаграмм -->
+      <section class="section" id="symbols" aria-labelledby="symbols-title">
+        <div class="section-banner section-banner--pink section-banner--marquee">
+          <div class="banner-marquee" aria-hidden="true">
+            <div class="banner-marquee__track">
+              <div class="banner-marquee__group">
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-stairs"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-sparkle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-circle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star5"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-semicircle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-diamond"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-hexagon"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-quatrefoil"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-arch"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star12"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-triangle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-crescent"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-stairs"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-sparkle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-circle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star5"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-semicircle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-diamond"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-hexagon"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-quatrefoil"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-arch"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star12"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-triangle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-crescent"/></svg>
+              </div>
+              <div class="banner-marquee__group">
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-stairs"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-sparkle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-circle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star5"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-semicircle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-diamond"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-hexagon"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-quatrefoil"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-arch"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star12"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-triangle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-crescent"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-stairs"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-sparkle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-circle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star5"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-semicircle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-diamond"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-hexagon"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-quatrefoil"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-arch"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-star12"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-triangle"/></svg>
+                <svg class="banner-marquee__icon" viewBox="0 0 100 100"><use href="#sym-crescent"/></svg>
+              </div>
+            </div>
+          </div>
+          <h2 class="section-banner__title section-banner__title--center" id="symbols-title">Расшифровка символов</h2>
+        </div>
+
+        <div class="symbols-toolbar">
+          <p class="symbols-toolbar__hint">Нажми на карточку, чтобы узнать знак зодиака</p>
+          <button
+            type="button"
+            class="toggle-all-btn"
+            id="toggleAllBtn"
+            aria-pressed="false"
+          >
+            Открыть все
+          </button>
+        </div>
+
+        <!-- Сетка 12 цветных карточек (3 столбца × 4 ряда на мобилке, 4 × 3 на десктопе), упорядочены по цвету -->
+        <!-- TODO: заменить «Стрелец» на обратной стороне на реальные знаки зодиака -->
+        <div class="signs-grid" id="signsGrid">
+          <!-- 1. Бордовый (#7A0826) — Искра -->
+          <button type="button" class="sign-card sign-card--taurus" aria-pressed="false" aria-label="Карточка с символом Искра">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-sparkle"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-sparkle"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 2. Красный (#E6192E) — 5-конечная звезда -->
+          <button type="button" class="sign-card sign-card--cancer" aria-pressed="false" aria-label="Карточка с символом Пятиконечная звезда">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-star5"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-star5"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 3. Оранжевый (#E85600) — Арка -->
+          <button type="button" class="sign-card sign-card--sagittarius" aria-pressed="false" aria-label="Карточка с символом Арка">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-arch"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-arch"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 4. Жёлтый (#FFE033) — Круг -->
+          <button type="button" class="sign-card sign-card--gemini" aria-pressed="false" aria-label="Карточка с символом Круг">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-circle"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-circle"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 5. Лаймовый (#B4F056) — Ромб -->
+          <button type="button" class="sign-card sign-card--virgo" aria-pressed="false" aria-label="Карточка с символом Ромб">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-diamond"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-diamond"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 6. Зелёный (#15803D) — 12-конечная звезда -->
+          <button type="button" class="sign-card sign-card--capricorn" aria-pressed="false" aria-label="Карточка с символом Двенадцатиконечная звезда">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-star12"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-star12"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 7. Бирюзовый (#008891) — Лесенка -->
+          <button type="button" class="sign-card sign-card--aries" aria-pressed="false" aria-label="Карточка с символом Лесенка">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-stairs"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-stairs"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 8. Голубой (#00AEEF) — Треугольник -->
+          <button type="button" class="sign-card sign-card--aquarius" aria-pressed="false" aria-label="Карточка с символом Треугольник">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-triangle"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-triangle"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 9. Синий (#1A4CE0) — Полукруг -->
+          <button type="button" class="sign-card sign-card--leo" aria-pressed="false" aria-label="Карточка с символом Полукруг">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-semicircle"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-semicircle"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 10. Фиолетовый (#6C16D9) — Шестиугольник -->
+          <button type="button" class="sign-card sign-card--libra" aria-pressed="false" aria-label="Карточка с символом Шестиугольник">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-hexagon"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-hexagon"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 11. Сиреневый (#D4B0FF) — Четырёхлистник -->
+          <button type="button" class="sign-card sign-card--scorpio" aria-pressed="false" aria-label="Карточка с символом Четырёхлистник">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-quatrefoil"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-quatrefoil"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- 12. Малиновый (#E0249A) — Полумесяц -->
+          <button type="button" class="sign-card sign-card--pisces" aria-pressed="false" aria-label="Карточка с символом Полумесяц">
+            <span class="sign-card__inner">
+              <span class="sign-card__face sign-card__front">
+                <span class="sign-card__caption">ЧЕРТА:</span>
+                <svg class="sign-card__symbol" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-crescent"/>
+                </svg>
+                <span class="sign-card__cta">Открыть</span>
+              </span>
+              <span class="sign-card__face sign-card__back">
+                <svg class="sign-card__symbol sign-card__symbol--back" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#sym-crescent"/>
+                </svg>
+                <span class="sign-card__zodiac">Стрелец</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Секция 2: Номинации (как на 2-й странице инструкции) -->
+      <section class="section" id="nominations" aria-labelledby="nominations-title">
+        <div class="section-banner section-banner--gold section-banner--centered">
+          <svg class="banner-crown banner-crown--left" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#nom-crown"/>
+          </svg>
+          <h2 class="section-banner__title" id="nominations-title">Номинации</h2>
+          <svg class="banner-crown banner-crown--right" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#nom-crown"/>
+          </svg>
+        </div>
+
+        <p class="section-subtitle">
+          Сверьте собранные карты и выясните, кто есть кто в этой звёздной компании!
+        </p>
+
+        <div class="nom-carousel" id="nomCarousel" aria-roledescription="carousel" aria-label="Карусель номинаций">
+          <div class="nom-carousel__viewport" id="nomViewport">
+            <div class="nom-carousel__track" id="nomTrack">
+              <article class="nom-card nom-card--impostor is-active" data-index="0">
+                <span class="nom-card__num">01</span>
+                <svg class="nom-card__icon" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#nom-mask"/>
+                </svg>
+                <h3 class="nom-card__title">Звёздный<br>самозванец</h3>
+                <p class="nom-card__desc">Собрал больше карт чужих знаков, чем своего.</p>
+              </article>
+
+              <article class="nom-card nom-card--favorite" data-index="1">
+                <span class="nom-card__num">02</span>
+                <svg class="nom-card__icon" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#nom-gift"/>
+                </svg>
+                <h3 class="nom-card__title">Любимчик<br>Вселенной</h3>
+                <p class="nom-card__desc">Получил больше всего карт в подарок от других игроков.</p>
+              </article>
+
+              <article class="nom-card nom-card--collector" data-index="2">
+                <span class="nom-card__num">03</span>
+                <svg class="nom-card__icon" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#nom-cards"/>
+                </svg>
+                <h3 class="nom-card__title">Астрологический<br>коллекционер</h3>
+                <p class="nom-card__desc">Собрал больше всего карт за игру.</p>
+              </article>
+
+              <article class="nom-card nom-card--minimalist" data-index="3">
+                <span class="nom-card__num">04</span>
+                <svg class="nom-card__icon" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#nom-planet"/>
+                </svg>
+                <h3 class="nom-card__title">Космический<br>минималист</h3>
+                <p class="nom-card__desc">Собрал меньше всего карт за игру.</p>
+              </article>
+
+              <article class="nom-card nom-card--pure" data-index="4">
+                <span class="nom-card__num">05</span>
+                <svg class="nom-card__icon" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#nom-crown"/>
+                </svg>
+                <h3 class="nom-card__title">Чистокровный<br>зодиак</h3>
+                <p class="nom-card__desc">Собрал больше всего карт своего знака.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="nom-carousel__controls">
+            <button type="button" class="nom-nav-btn" id="nomPrevBtn" aria-label="Предыдущая номинация">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="15 5 8 12 15 19"/>
+              </svg>
+            </button>
+
+            <div class="nom-dots" id="nomDots" role="tablist" aria-label="Выбор номинации">
+              <button type="button" class="nom-dot is-active" data-index="0" aria-label="Номинация 01" aria-selected="true"></button>
+              <button type="button" class="nom-dot" data-index="1" aria-label="Номинация 02" aria-selected="false"></button>
+              <button type="button" class="nom-dot" data-index="2" aria-label="Номинация 03" aria-selected="false"></button>
+              <button type="button" class="nom-dot" data-index="3" aria-label="Номинация 04" aria-selected="false"></button>
+              <button type="button" class="nom-dot" data-index="4" aria-label="Номинация 05" aria-selected="false"></button>
+            </div>
+
+            <button type="button" class="nom-nav-btn" id="nomNextBtn" aria-label="Следующая номинация">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 5 16 12 9 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Полноширинный подвал с фиолетовой заливкой -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__quote">
+        А если звёзды с вами не согласны — не&nbsp;спорьте.<br>Лучше посмейтесь вместе с&nbsp;друзьями!
+      </p>
+      <div class="footer__meta">
+        <span class="footer__brand">@mar4angames</span>
+        <span class="footer__dot" aria-hidden="true">•</span>
+        <span>Настольная игра «Ну ты и РАК!»</span>
+        <span class="footer__dot" aria-hidden="true">•</span>
+        <span>18+</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=10"></script>
+</body>
+</html>
